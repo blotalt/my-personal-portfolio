@@ -452,7 +452,7 @@ export default function Portfolio() {
           <Reveal className="hp-about-main">
             <p className="hp-eyebrow">// about</p>
             <p className="hp-about-text">
-              I'm a computer science sophomore in Phnom Penh focused on software engineering — I like the whole
+              I'm a computer science junior in Phnom Penh focused on software engineering — I like the whole
               stack, from designing an interface to wiring up the backend and getting it to actually run. Most of
               my work comes from coursework and team projects: rice-market web apps, system-analysis studies, and
               network labs.
