@@ -1,32 +1,31 @@
-import { Link } from "react-router-dom";
+import PageTop from "./PageTop";
+import { UI, useLang } from "../i18n";
+
+const COPY = {
+  title: { en: "Front-End Web Development", km: "ការអភិវឌ្ឍវេប Front-End" },
+  desc: {
+    en: "Successfully completed front-end web development training covering HTML5, CSS3, Bootstrap, JavaScript, and React. The program focused on building responsive websites, reusable components, and modern web applications.",
+    km: "បានបញ្ចប់ដោយជោគជ័យនូវវគ្គបណ្តុះបណ្តាលការអភិវឌ្ឍវេប Front-End ដែលគ្របដណ្តប់លើ HTML5, CSS3, Bootstrap, JavaScript និង React។ កម្មវិធីសិក្សានេះផ្តោតលើការបង្កើតគេហទំព័រដែលបត់បែនតាមទំហំអេក្រង់ សមាសធាតុដែលអាចប្រើឡើងវិញបាន និងកម្មវិធីវេបទំនើប។",
+  },
+};
 
 export default function FrontendCertification() {
+  const { tr } = useLang();
   return (
     <div className="hp">
       <section className="hp-sec">
         <div className="hp-wrap">
 
-          <Link to="/" className="hp-btn hp-btn-ghost">
-            ← Back to Portfolio
-          </Link>
+          <PageTop />
 
           <div style={{ marginTop: "2rem" }}>
-            <p className="hp-eyebrow">// certification</p>
+            <p className="hp-eyebrow">{tr(UI.certification)}</p>
 
-            <h1 className="hp-h2">
-              Front-End Web Development
-            </h1>
+            <h1 className="hp-h2">{tr(COPY.title)}</h1>
 
-            <p className="hp-proj-meta">
-              ETEC Center • December 2025
-            </p>
+            <p className="hp-proj-meta">{tr(UI.etecDec2025)}</p>
 
-            <p className="hp-about-text">
-              Successfully completed front-end web development training
-              covering HTML5, CSS3, Bootstrap, JavaScript, and React.
-              The program focused on building responsive websites,
-              reusable components, and modern web applications.
-            </p>
+            <p className="hp-about-text">{tr(COPY.desc)}</p>
 
             <div className="hp-cta-row">
 
@@ -36,7 +35,7 @@ export default function FrontendCertification() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                📖 View Certificate
+                {tr(UI.viewCertificate)}
               </a>
 
               <a
@@ -44,7 +43,7 @@ export default function FrontendCertification() {
                 href="/certificates/frontend-certificate.jpg"
                 download
               >
-                ⬇ Download Certificate
+                {tr(UI.downloadCertificate)}
               </a>
 
             </div>

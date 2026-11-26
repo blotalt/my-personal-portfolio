@@ -1,0 +1,76 @@
+/* Toolkit rows with a green marquee strip on hover / tap. Uses the .hp tokens. */
+
+.hp-skills { margin: 0; border-top: 1px solid var(--line, #12301b); }
+
+.hp-skill {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+  min-height: 92px;
+  padding: 18px 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line, #12301b);
+  cursor: default;
+}
+
+.hp-skill-label {
+  display: block;
+  font-family: var(--disp); font-stretch: 125%; font-weight: 800;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.05; letter-spacing: -0.03em;
+  color: var(--text, #dcebdf);
+  transition: opacity 0.3s;
+}
+.hp-skill-arrow { display: inline-block; margin-left: 0.3em; vertical-align: -0.08em; color: var(--accent, #00ff41); }
+.hp-skill-items { margin: 0; font-size: 1.1rem; color: var(--mute, #86a28c); }
+.hp-skill-text { transition: opacity 0.3s; }
+
+/* the strip: parked just below the row, slides up to cover it */
+.hp-skill-strip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--accent, #00ff41);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+.hp-skill-track {
+  display: inline-flex;
+  flex: none;
+  white-space: nowrap;
+  animation: hp-skill-marquee var(--dur, 16s) linear infinite;
+}
+.hp-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--disp); font-stretch: 125%; font-weight: 800;
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem); letter-spacing: -0.02em;
+  color: #031006;
+}
+.hp-skill-chip::after { content: "/"; margin: 0 0.9em; opacity: 0.45; }
+@keyframes hp-skill-marquee { to { transform: translateX(-50%); } }
+
+@media (hover: hover) {
+  .hp-skill:hover .hp-skill-strip { transform: translateY(0); }
+  .hp-skill:hover .hp-skill-label,
+  .hp-skill:hover .hp-skill-text { opacity: 0.1; }
+}
+.hp-skill.is-open .hp-skill-strip { transform: translateY(0); }
+.hp-skill.is-open .hp-skill-label,
+.hp-skill.is-open .hp-skill-text { opacity: 0.1; }
+
+/* Khmer labels need room for stacked vowels */
+.hp-skill-label:lang(km) { font-stretch: normal; letter-spacing: 0; line-height: 1.45; font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
+
+@media (max-width: 680px) {
+  .hp-skill { grid-template-columns: minmax(0, 1fr); gap: 6px; min-height: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-skill-track { animation: none; }
+}

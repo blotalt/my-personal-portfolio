@@ -1,0 +1,48 @@
+/* Contact form: underline fields, green focus. Uses the .hp tokens. */
+
+.hp-form {
+  margin: clamp(40px, 5vw, 64px) 0 clamp(40px, 5vw, 56px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line, #12301b);
+  max-width: 760px;
+}
+.hp-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin-top: 18px; }
+.hp-form-wide { grid-column: 1 / -1; }
+
+.hp-field { display: flex; flex-direction: column; gap: 6px; }
+.hp-field label { font-size: 0.9rem; color: var(--mute, #86a28c); }
+.hp-field input,
+.hp-field textarea {
+  width: 100%;
+  padding: 8px 0 10px;
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong, #1d4f2b);
+  border-radius: 0;
+  background: rgba(3, 7, 4, 0.72);   /* keeps typed text readable over the rain */
+  color: var(--text, #dcebdf);
+  font: inherit;
+  font-size: 1.1rem;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hp-field input:hover,
+.hp-field textarea:hover { border-bottom-color: var(--mute, #86a28c); }
+.hp .hp-field input:focus-visible,
+.hp .hp-field textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent, #00ff41);
+  box-shadow: 0 1.5px 0 0 var(--accent, #00ff41), 0 8px 18px -12px rgba(0, 255, 65, 0.6);
+}
+.hp-field:focus-within label { color: var(--accent, #00ff41); }
+
+.hp-form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.hp-form-hint { margin: 0; max-width: 40ch; font-size: 0.9rem; color: var(--mute, #86a28c); }
+.hp-form-status { margin: 14px 0 0; max-width: 60ch; font-size: 0.95rem; color: var(--text, #dcebdf); }
+.hp-form-status:empty { display: none; }
+
+.hp-form-hint:lang(km),
+.hp-form-status:lang(km) { line-height: 1.8; }
+
+@media (max-width: 680px) {
+  .hp-form-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,60 @@
+/* School Management System detail page. Uses the .hp tokens from App.css. */
+
+.ss-h2 {
+  margin: clamp(64px, 8vw, 104px) 0 24px;
+  font-family: var(--disp); font-stretch: 112%; font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.02em;
+  color: var(--text);
+}
+.ss-h2:lang(km) { letter-spacing: 0; line-height: 1.5; }
+
+/* the goal: who the system is for */
+.ss-goal {
+  max-width: 62ch;
+  margin: 28px 0 0;
+  padding: 18px 22px;
+  border-left: 3px solid var(--accent);
+  background: rgba(0, 255, 65, 0.05);
+  border-radius: 0 8px 8px 0;
+}
+.ss-goal-title {
+  margin: 0 0 6px;
+  font-family: var(--disp); font-stretch: 125%; font-weight: 700; font-size: 0.95rem;
+  color: var(--accent);
+}
+.ss-goal-text { margin: 0; font-size: 1.15rem; line-height: 1.65; color: var(--text); }
+.ss-goal-text:lang(km) { line-height: 1.9; }
+
+/* three portals */
+.ss-portals {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+}
+.ss-portal { padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.ss-list { margin: 0; padding: 0; list-style: none; }
+.ss-list li { padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.ss-list li:lang(km) { line-height: 1.8; }
+
+/* what I built */
+.ss-built {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 56px);
+  margin: 8px 0 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.ss-built-item { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.ss-built-title {
+  margin: 0 0 6px;
+  font-family: var(--disp); font-stretch: 115%; font-weight: 700; font-size: 1.15rem;
+  color: var(--accent);
+}
+.ss-built-title:lang(km) { line-height: 1.6; }
+.ss-built-desc { margin: 0; max-width: 60ch; }
+.ss-built-desc:lang(km) { line-height: 1.85; }
+
+/* the shared Stats block adds its own bottom margin for the home page; not needed here */
+.ss-h2 + .hp-stats { margin-bottom: 0; }
+
+@media (max-width: 900px) {
+  .ss-portals, .ss-built { grid-template-columns: minmax(0, 1fr); }
+}
