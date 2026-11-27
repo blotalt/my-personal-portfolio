@@ -25,3 +25,10 @@ dist-ssr
 
 # Browser-automation screenshots
 .playwright-mcp/
+
+# LaTeX build leftovers (the compiled CV PDF is committed on purpose)
+cv/*.aux
+cv/*.out
+cv/*.synctex.gz
+cv/*.fls
+cv/*.fdb_latexmk

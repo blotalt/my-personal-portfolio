@@ -13,6 +13,12 @@ import SubjectCard from "./SubjectCard";
 import CipherFlag from "./CipherFlag";
 import { useLang } from "./i18n";
 
+// The "Download CV" button appears once the compiled CV is saved as cv/Chhayhour_Ly_CV.pdf
+// (compile cv/Chhayhour_Ly_CV.tex in Overleaf). No PDF, no button, so it is never a dead link.
+const CV_URL = Object.values(
+  import.meta.glob("../cv/*.pdf", { eager: true, query: "?url", import: "default" })
+)[0];
+
 /* ------------------------------------------------------------------ */
 /*  Content                                                            */
 /*  Text is written as { en, km } pairs. Plain strings (tech names,    */
@@ -326,6 +332,7 @@ const COPY = {
   },
   seeWork: { en: "See my work", km: "មើលស្នាដៃរបស់ខ្ញុំ" },
   emailMe: { en: "Email me", km: "ផ្ញើអ៊ីមែលមកខ្ញុំ" },
+  downloadCv: { en: "Download CV", km: "ទាញយក CV" },
   workTitle: { en: "Things I've shipped and solved", km: "អ្វីដែលខ្ញុំបានបង្កើត និងដោះស្រាយ" },
   toolkitTitle: { en: "What I reach for", km: "ឧបករណ៍ដែលខ្ញុំប្រើជាប្រចាំ" },
   aboutTitle: { en: "From the interface to the backend", km: "ពីចំណុចប្រទាក់ ដល់ផ្នែកខាងក្រោយ" },
@@ -600,6 +607,11 @@ export default function Portfolio() {
                     <a className="hp-btn hp-btn-ghost" href={`mailto:${EMAIL}`}>
                       {tr(COPY.emailMe)}
                     </a>
+                    {CV_URL && (
+                      <a className="hp-btn hp-btn-ghost" href={CV_URL} download="Chhayhour_Ly_CV.pdf">
+                        {tr(COPY.downloadCv)}
+                      </a>
+                    )}
                   </div>
                   <p className="hp-status">
                     <i className="hp-dot" aria-hidden="true" /> {tr(OPEN_TO_INTERNSHIPS)}
